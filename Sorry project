@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sorry ❤️</title>
+
+<style>
+body{
+ margin:0;
+ height:100vh;
+ overflow:hidden;
+ text-align:center;
+ font-family:Arial;
+ background:linear-gradient(45deg,#ffb6d9,#ffcce6,#ff99cc);
+ background-size:300% 300%;
+ animation:bg 8s infinite alternate;
+}
+
+@keyframes bg{
+ from{background-position:left;}
+ to{background-position:right;}
+}
+
+h1{
+ margin-top:60px;
+ color:white;
+ text-shadow:0 0 15px pink;
+}
+
+button{
+ padding:15px 30px;
+ border:none;
+ border-radius:30px;
+ background:#ff1493;
+ color:white;
+ font-size:20px;
+ box-shadow:0 0 20px white;
+ animation:glow 1s infinite alternate;
+}
+
+@keyframes glow{
+ from{box-shadow:0 0 10px white;}
+ to{box-shadow:0 0 30px red;}
+}
+
+#msg{
+ margin:40px;
+ font-size:22px;
+ color:white;
+ font-weight:bold;
+}
+
+.heart,.rose{
+ position:absolute;
+ animation:fall 5s linear infinite;
+}
+
+@keyframes fall{
+ from{transform:translateY(-100px);}
+ to{transform:translateY(100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<h1>I'm Sorry ❤️</h1>
+
+<button onclick="showMessage()">Tap Here 💌</button>
+
+<div id="msg">Please tap the button 🥺</div>
+
+<script>
+
+let messages=[
+"Sorry ❤️ meri galti ho gayi",
+"Please mujhe maaf kar do 🥺",
+"Tum meri life me bahut special ho 💖",
+"Main tumhe hurt nahi karna chahta/chahti 🌸",
+"Thank you hamesha mere saath rehne ke liye ❤️",
+"Ek smile please 😊",
+"Naraz mat raho, tumhari khushi important hai 💕",
+"Main apni galti sudharunga/sudharungi 🌹",
+"Tumhari value mere liye bahut hai ✨",
+"Sorry ek baar phir se ❤️"
+];
+
+let i=0;
+
+function showMessage(){
+
+if(i<messages.length){
+document.getElementById("msg").innerHTML=messages[i];
+i++;
+}
+else{
+document.body.innerHTML=
+"<h1>🥺 Will you forgive me? ❤️</h1>"+
+"<button onclick='yes()'>Yes 💖</button>";
+}
+
+}
+
+function yes(){
+document.body.innerHTML=
+"<h1>🎉 Thank You ❤️</h1>"+
+"<h2>You are amazing 🌹✨</h2>"+
+"<h2>Always keep smiling 😊</h2>";
+}
+
+
+// falling hearts and roses
+setInterval(()=>{
+let x=document.createElement("div");
+x.className=Math.random()>0.5?"heart":"rose";
+x.innerHTML=Math.random()>0.5?"❤️":"🌹";
+x.style.left=Math.random()*100+"%";
+x.style.fontSize=(20+Math.random()*30)+"px";
+document.body.appendChild(x);
+
+setTimeout(()=>x.remove(),5000);
+
+},300);
+
+</script>
+
+</body>
+</html>
