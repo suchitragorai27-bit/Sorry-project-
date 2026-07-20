@@ -1,77 +1,185 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>I'm Sorry ❤️</title>
+
 <style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
 body{
-    margin:0;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    height:100vh;
-    background:linear-gradient(45deg,#ff758c,#ff7eb3);
-    font-family:Arial,sans-serif;
-    overflow:hidden;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4,#fad0c4);
+overflow:hidden;
 }
+
 .container{
-    text-align:center;
-    color:white;
+background:rgba(255,255,255,0.2);
+backdrop-filter:blur(10px);
+padding:35px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 0 20px rgba(0,0,0,.2);
+z-index:2;
+max-width:350px;
 }
+
 h1{
-    font-size:50px;
-    animation:fade 2s infinite alternate;
+font-size:40px;
+color:#ff0055;
+margin-bottom:10px;
 }
+
 p{
-    font-size:22px;
+font-size:18px;
+color:#fff;
+margin-bottom:20px;
 }
+
 button{
-    padding:12px 25px;
-    border:none;
-    border-radius:30px;
-    background:white;
-    color:#ff4081;
-    font-size:18px;
-    cursor:pointer;
+padding:12px 25px;
+border:none;
+border-radius:30px;
+font-size:18px;
+cursor:pointer;
+margin:10px;
+transition:.3s;
 }
+
+#yes{
+background:#ff4d6d;
+color:white;
+}
+
+#no{
+background:white;
+color:#ff4d6d;
+position:relative;
+}
+
 button:hover{
-    transform:scale(1.1);
+transform:scale(1.1);
 }
+
 .heart{
-    position:absolute;
-    color:red;
-    font-size:25px;
-    animation:float 6s linear infinite;
+position:absolute;
+bottom:-20px;
+color:red;
+font-size:20px;
+animation:float 6s linear infinite;
 }
-@keyframes fade{
-    from{opacity:0.5;}
-    to{opacity:1;}
-}
+
 @keyframes float{
-    0%{transform:translateY(100vh);}
-    100%{transform:translateY(-100vh);}
+0%{
+transform:translateY(0) scale(1);
+opacity:1;
+}
+100%{
+transform:translateY(-110vh) scale(1.8);
+opacity:0;
+}
 }
 </style>
 </head>
+
 <body>
 
 <div class="container">
 <h1>I'm Sorry ❤️</h1>
-<p>Please forgive me.</p>
-<button onclick="alert('Thank You ❤️')">Forgive Me</button>
+<p id="text">Please forgive me... 🥺</p>
+
+<button id="yes">Forgive Me 💖</button>
+<button id="no">No 😒</button>
+
 </div>
 
-<script>
-for(let i=0;i<30;i++){
-let heart=document.createElement("div");
-heart.innerHTML="❤️";
-heart.className="heart";
-heart.style.left=Math.random()*100+"vw";
-heart.style.animationDuration=(3+Math.random()*5)+"s";
-heart.style.fontSize=(20+Math.random()*30)+"px";
-document.body.appendChild(heart);
+<script>// Floating Hearts
+function createHeart(){
+   const heart=document.createElement("div");
+   heart.className="heart";
+   heart.innerHTML="❤️";
+   heart.style.left=Math.random()*100+"vw";
+   heart.style.fontSize=(20+Math.random()*20)+"px";
+   document.body.appendChild(heart);
+
+   setTimeout(()=>{
+      heart.remove();
+   },6000);
 }
+setInterval(createHeart,300);
+
+// Photo Add
+const photo=document.createElement("img");
+photo.src="photo.jpg";   // GitHub me isi naam se upload karna
+photo.style.width="160px";
+photo.style.height="160px";
+photo.style.borderRadius="50%";
+photo.style.objectFit="cover";
+photo.style.border="5px solid white";
+photo.style.marginBottom="20px";
+
+document.querySelector(".container").prepend(photo);
+
+// Buttons
+const yes=document.getElementById("yes");
+const no=document.getElementById("no");
+
+no.addEventListener("click",()=>{
+   no.style.position="absolute";
+   no.style.left=Math.random()*80+"vw";
+   no.style.top=Math.random()*80+"vh";
+});
+
+yes.addEventListener("click",()=>{
+   document.querySelector(".container").innerHTML=`
+   <img src="photo.jpg"
+   style="width:170px;height:170px;border-radius:50%;border:5px solid white;">
+   <h1 style="margin-top:20px;color:#ff0055;">Thank You ❤️</h1>
+   <p style="color:white;font-size:20px;">
+   Thank you for forgiving me 🥹❤️<br>
+   You mean everything to me 🌹
+   </p>
+   `;
+});
 </script>
 
 </body>
-  </html>
+</html>const message = [
+"I'm really sorry... 🥺",
+"You are very special to me. ❤️",
+"Your smile means the world to me. 🌎💖",
+"I never wanted to hurt you. 😔",
+"Please give me one more chance... 🌹",
+"I'll always value and respect you. ❤️"
+];
+
+let i = 0;
+let j = 0;
+let text = document.getElementById("text");
+
+function typeEffect() {
+    if (i < message.length) {
+        if (j < message[i].length) {
+            text.innerHTML += message[i].charAt(j);
+            j++;
+            setTimeout(typeEffect, 50);
+        } else {
+            text.innerHTML += "<br>";
+            i++;
+            j = 0;
+            setTimeout(typeEffect, 700);
+        }
+    }
+}
+
+text.innerHTML = "";
+typeEffect();
